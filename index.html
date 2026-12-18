@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cabinet Dr. Abdessamad — Kénitra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-soft: #f0fdfa;
+      --wa: #25d366;
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none;
+    }
+    .logo-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center;
+    }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-btn {
+      background: none; border: none; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px;
+      font: inherit; font-weight: 600; font-size: 0.92rem; color: var(--muted);
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--accent-soft); color: var(--accent-dark); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-phone {
+      font-weight: 700; font-size: 0.9rem; color: var(--text);
+      text-decoration: none; padding: 0 6px;
+    }
+    .lang-toggle {
+      border: 1px solid var(--border); background: #fff; cursor: pointer;
+      padding: 7px 12px; border-radius: 999px;
+      font: inherit; font-weight: 700; font-size: 0.85rem; color: var(--text);
+    }
+    .menu-toggle {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      width: 40px; height: 40px; border-radius: 12px; cursor: pointer;
+      align-items: center; justify-content: center; color: var(--text);
+    }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 6px;
+      padding: 12px 16px 18px; border-top: 1px solid #f1f5f9; background: #fff;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu .nav-btn { text-align: start; width: 100%; padding: 12px 16px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff; text-decoration: none;
+      padding: 10px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer;
+      transition: 0.2s; font-family: inherit;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--text); text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: 0.2s; font-family: inherit;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .cta-pair { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* Views */
+    .view { display: none; animation: fadeUp 0.4s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section utility */
+    .section { padding: 56px 0; }
+    .section-head { margin-bottom: 28px; max-width: 680px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent-dark); background: var(--accent-soft);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.2; }
+    .section-head p { color: var(--muted); margin-top: 8px; font-size: 0.98rem; }
+
+    /* Rounded Hero Card */
+    .hero-wrap { padding: 20px 0 12px; }
+    .hero-card {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      min-height: 540px; display: flex; align-items: flex-end;
+      background: #0f172a; color: #fff;
+    }
+    .hero-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.72;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.1) 0%, rgba(15,23,42,0.82) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 48px; max-width: 720px; }
+    .badge {
+      display: inline-block; margin-bottom: 14px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+      font-size: 0.82rem; font-weight: 700;
+    }
+    .hero-content h1 {
+      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      font-weight: 800; line-height: 1.12; margin-bottom: 14px;
+    }
+    .hero-content p { font-size: 1.05rem; color: #e2e8f0; margin-bottom: 26px; max-width: 540px; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--wa); color: #fff; text-decoration: none;
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+      border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
+    }
+    .btn-wa:hover { filter: brightness(0.95); transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.16); color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; backdrop-filter: blur(6px); font-family: inherit;
+    }
+
+    /* Quick Trust Bar */
+    .trust-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-top: 20px;
+    }
+    .trust-item { background: var(--surface); border-radius: 20px; padding: 20px; text-align: center; }
+    .trust-item strong { display: block; font-size: 1.4rem; color: var(--accent-dark); }
+    .trust-item span { font-size: 0.88rem; color: var(--muted); }
+
+    /* 1. Core Services Grid (Minimalist Icons) */
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .service-card {
+      background: var(--surface); border: 1px solid #f1f5f9;
+      border-radius: 22px; padding: 24px; text-align: start;
+      cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 10px;
+      font: inherit; color: inherit;
+    }
+    .service-card:hover { border-color: var(--accent); transform: translateY(-2px); background: #fff; }
+    .service-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      display: grid; place-items: center;
+    }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; }
+    .service-card p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .service-link { font-size: 0.85rem; font-weight: 700; color: var(--accent-dark); }
+
+    /* 2. Meet Dr. Abdessamad */
+    .doctor-card {
+      display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: center;
+      background: var(--surface); border-radius: var(--radius); padding: 28px;
+    }
+    .doctor-photo {
+      width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+      border-radius: 20px; background: #e2e8f0;
+    }
+    .doctor-info h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; margin: 10px 0 12px; }
+    .doctor-info p { color: var(--muted); margin-bottom: 18px; max-width: 600px; }
+    .doctor-points { list-style: none; display: grid; gap: 10px; margin-bottom: 24px; }
+    .doctor-points li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.94rem; }
+    .check {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent-dark);
+      display: grid; place-items: center;
+    }
+
+    /* 3. Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .review-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .stars { color: var(--accent-dark); font-size: 0.95rem; letter-spacing: 2px; }
+    .review-tag {
+      display: inline-block; align-self: flex-start;
+      font-size: 0.75rem; font-weight: 700; color: var(--accent-dark);
+      background: var(--accent-soft); padding: 3px 10px; border-radius: 999px;
+    }
+    .review-card p { font-size: 0.92rem; color: var(--text); flex: 1; }
+    .reviewer { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+
+    /* 4. FAQ Accordion */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item {
+      background: var(--surface); border-radius: 18px; padding: 18px 22px;
+      border: 1px solid transparent; transition: 0.2s;
+    }
+    details.faq-item[open] { background: #fff; border-color: var(--border); }
+    details.faq-item summary {
+      cursor: pointer; font-weight: 700; font-size: 0.98rem;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.3rem; color: var(--accent-dark); font-weight: 700; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
+
+    /* VIEW 2: BEFORE/AFTER SLIDER + SPLIT SHOWCASE */
+    .ba-card {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: center;
+      background: var(--surface); border-radius: var(--radius); padding: 28px;
+      margin-bottom: 36px;
+    }
+    .ba-slider {
+      position: relative; aspect-ratio: 16 / 10; border-radius: 20px;
+      overflow: hidden; background: #0f172a; user-select: none;
+    }
+    .ba-slider img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .ba-before-wrap {
+      position: absolute; inset: 0; width: 50%; overflow: hidden;
+      border-inline-end: 2px solid #fff;
+    }
+    .ba-before-wrap img { width: 100%; max-width: none; }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; color: var(--text); font-weight: 800; font-size: 0.9rem;
+      display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+    .ba-range {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: ew-resize; margin: 0;
+    }
+    .ba-label {
+      position: absolute; bottom: 12px; z-index: 2;
+      background: rgba(15,23,42,0.72); color: #fff;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      pointer-events: none;
+    }
+    .ba-label.left { left: 12px; }
+    .ba-label.right { right: 12px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-weight: 600; font-size: 0.88rem; color: var(--muted);
+      transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text); color: #fff; border-color: var(--text);
+    }
+
+    .tx-split { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+    .tx-list-col { display: grid; gap: 10px; }
+    .tx-item-btn {
+      width: 100%; text-align: start; background: var(--surface);
+      border: 1px solid transparent; border-radius: 18px; padding: 18px 20px;
+      cursor: pointer; font: inherit; color: inherit; transition: 0.2s;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .tx-item-btn:hover { border-color: var(--border); background: #fff; }
+    .tx-item-btn.active { background: #fff; border-color: var(--accent); box-shadow: 0 8px 24px rgba(15,23,42,0.05); }
+    .tx-item-btn strong { display: block; font-size: 1rem; font-weight: 700; }
+    .tx-item-btn span { font-size: 0.84rem; color: var(--muted); }
+
+    .tx-detail {
+      position: sticky; top: 96px;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .tx-detail-img {
+      width: 100%; height: 280px; object-fit: cover; display: block; background: #e2e8f0;
+    }
+    .tx-detail-body { padding: 28px; }
+    .tx-detail-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tx-detail-top h3 { font-size: 1.5rem; font-weight: 800; }
+    .tx-price-pill {
+      font-size: 0.85rem; font-weight: 700; color: var(--accent-dark);
+      background: var(--accent-soft); padding: 6px 14px; border-radius: 999px;
+    }
+    .tx-trust-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .tx-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .tx-step { background: var(--surface); border-radius: 14px; padding: 14px; }
+    .tx-step small { display: block; font-size: 0.72rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 4px; }
+    .tx-step span { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+    .tx-note {
+      font-size: 0.88rem; color: var(--muted); font-style: italic;
+      border-inline-start: 3px solid var(--accent); padding-inline-start: 12px;
+      margin-bottom: 22px;
+    }
+    .tx-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding-top: 18px; border-top: 1px solid #f1f5f9;
+    }
+    .tx-duration { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+
+    /* VIEW 3: CLINIC & BOOKING */
+    .clinic-gallery {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; margin-bottom: 36px;
+    }
+    .clinic-gallery img {
+      width: 100%; height: 260px; object-fit: cover; border-radius: 22px; background: #e2e8f0;
+    }
+    .clinic-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start;
+    }
+    .info-card, .form-card {
+      background: var(--surface); border: 1px solid #f1f5f9;
+      border-radius: var(--radius); padding: 28px;
+    }
+    .info-card h3, .form-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 8px; }
+    .info-rows { display: grid; gap: 14px; margin: 18px 0 22px; }
+    .info-row { display: flex; gap: 12px; align-items: flex-start; font-size: 0.94rem; }
+    .info-icon {
+      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent-dark);
+      display: grid; place-items: center;
+    }
+    .map-frame {
+      width: 100%; height: 240px; border: 0; border-radius: 18px; background: #e2e8f0;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: var(--text);
+    }
+    .field input {
+      width: 100%; padding: 14px 16px; border-radius: 14px;
+      border: 1px solid var(--border); background: #fff;
+      font: inherit; font-size: 0.96rem; color: var(--text); outline: none; transition: 0.2s;
+    }
+    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    /* Bottom Booking Strip */
+    .cta-strip {
+      background: #0f172a; color: #fff; border-radius: var(--radius);
+      padding: 40px; margin: 16px 0 48px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .cta-strip h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 800; margin-bottom: 8px; }
+    .cta-strip p { color: #cbd5e1; font-size: 0.94rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #f1f5f9; padding: 24px 0 40px;
+      font-size: 0.86rem; color: var(--muted); text-align: center;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--wa); color: #fff;
+      display: grid; place-items: center; text-decoration: none;
+      box-shadow: 0 10px 25px rgba(37,211,102,0.35);
+    }
+
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .doctor-card, .ba-card, .tx-split, .clinic-grid { grid-template-columns: 1fr; }
+      .clinic-gallery { grid-template-columns: 1fr; }
+      .doctor-photo { max-height: 360px; }
+      .reviews-grid, .tx-steps { grid-template-columns: 1fr; }
+      .tx-detail { position: static; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .nav-links, .nav .btn-primary, .nav-phone { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero-card { min-height: 460px; }
+      .hero-content { padding: 28px 22px; }
+      .trust-bar, .services-grid { grid-template-columns: 1fr; }
+      .cta-strip { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo" onclick="showView('home')">
+        <span class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+        </span>
+        <span data-i18n="brand">Cabinet Dr. Abdessamad</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="home" onclick="showView('home')" data-i18n="nav_home">Accueil</button>
+        <button class="nav-btn" data-view="treatments" onclick="showView('treatments')" data-i18n="nav_treatments">Traitements</button>
+        <button class="nav-btn" data-view="clinic" onclick="showView('clinic')" data-i18n="nav_clinic">Le Cabinet & RDV</button>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+212700128980" class="nav-phone" dir="ltr">07 00 12 89 80</a>
+        <button class="lang-toggle" id="langBtn" onclick="toggleLang()">AR</button>
+        <button class="btn-primary" onclick="showView('clinic')" data-i18n="cta_book">Prendre RDV</button>
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="nav-btn active" data-view="home" onclick="showView('home');toggleMobileMenu()" data-i18n="nav_home">Accueil</button>
+      <button class="nav-btn" data-view="treatments" onclick="showView('treatments');toggleMobileMenu()" data-i18n="nav_treatments">Traitements</button>
+      <button class="nav-btn" data-view="clinic" onclick="showView('clinic');toggleMobileMenu()" data-i18n="nav_clinic">Le Cabinet & RDV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero-wrap">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80" alt="Cabinet Dr. Abdessamad" />
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="badge" data-i18n="hero_badge">Kénitra • Soins & Esthétique Dentaire</span>
+            <h1 data-i18n="hero_title">Un sourire sain, naturel et sans douleur.</h1>
+            <p data-i18n="hero_sub">Implants, orthodontie, blanchiment et soins d'urgence avec équipement moderne. Réponse rapide sur WhatsApp.</p>
+            <div class="cta-pair">
+              <button class="btn-wa" onclick="showView('clinic')" data-i18n="hero_wa">Prendre RDV</button>
+              <button class="btn-ghost" onclick="showView('treatments')" data-i18n="hero_more">Voir les traitements</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-bar">
+          <div class="trust-item">
+            <strong>4.9 / 5</strong>
+            <span data-i18n="trust_1">Avis Google vérifiés</span>
+          </div>
+          <div class="trust-item">
+            <strong>12+</strong>
+            <span data-i18n="trust_2">Ans d'expérience</span>
+          </div>
+          <div class="trust-item">
+            <strong>24h</strong>
+            <span data-i18n="trust_3">Prise en charge des urgences</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Core Services (Minimalist Icons) -->
+      <div class="section">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="srv_eyebrow">Nos Soins</span>
+          <h2 data-i18n="srv_title">Des traitements clairs, adaptés à vos besoins.</h2>
+        </div>
+        <div class="services-grid">
+          <button class="service-card" onclick="goToTx(0)">
+            <span class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-1 0-1.5-1-2-3l-.5-2.5c-.2-.8-1-1-1.5-.2L6.5 19c-.8 1.5-2.5 1-2.5-1 0-3 1-5 1-8 0-3.5 2-6 4.5-6 1.2 0 2 .6 2.5 1 .5-.4 1.3-1 2.5-1C17 4 19 6.5 19 10c0 3 1 5 1 8 0 2-1.7 2.5-2.5 1l-1.5-2.7c-.5-.8-1.3-.6-1.5.2L14 19c-.5 2-1 3-2 3Z"/></svg>
+            </span>
+            <h3 data-i18n="srv1_t">Implants & Couronnes</h3>
+            <p data-i18n="srv1_d">Remplacez vos dents manquantes de façon durable et naturelle.</p>
+            <span class="service-link" data-i18n="srv_cta">Découvrir →</span>
+          </button>
+          <button class="service-card" onclick="goToTx(1)">
+            <span class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+            </span>
+            <h3 data-i18n="srv2_t">Blanchiment & Facettes</h3>
+            <p data-i18n="srv2_d">Éclaircissez votre sourire en toute sécurité et sans sensibilité.</p>
+            <span class="service-link" data-i18n="srv_cta">Découvrir →</span>
+          </button>
+          <button class="service-card" onclick="goToTx(3)">
+            <span class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+            </span>
+            <h3 data-i18n="srv3_t">Orthodontie & Aligneurs</h3>
+            <p data-i18n="srv3_d">Alignement discret pour adultes et adolescents, suivi régulier.</p>
+            <span class="service-link" data-i18n="srv_cta">Découvrir →</span>
+          </button>
+          <button class="service-card" onclick="goToTx(4)">
+            <span class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
+            </span>
+            <h3 data-i18n="srv4_t">Soins & Urgences</h3>
+            <p data-i18n="srv4_d">Détartrage, caries, douleurs dentaires et prise en charge rapide.</p>
+            <span class="service-link" data-i18n="srv_cta">Découvrir →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Meet Dr. Abdessamad -->
+      <div class="section" style="padding-top: 12px;">
+        <div class="doctor-card">
+          <img class="doctor-photo" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Dr. Abdessamad en consultation" />
+          <div class="doctor-info">
+            <span class="eyebrow" data-i18n="doc_eyebrow">Votre Dentiste</span>
+            <h2 data-i18n="doc_title">Dr. Abdessamad — Une approche douce et transparente.</h2>
+            <p data-i18n="doc_bio">Notre priorité est de vous soigner sans stress ni douleur, avec un diagnostic clair et un devis expliqué avant chaque intervention.</p>
+            <ul class="doctor-points">
+              <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="doc_p1">Anesthésie douce et soins sans douleur</span></li>
+              <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="doc_p2">Stérilisation stricte et équipement moderne</span></li>
+              <li><span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="doc_p3">Devis clair avant le début du traitement</span></li>
+            </ul>
+            <div class="cta-pair">
+              <button class="btn-primary" onclick="showView('clinic')" data-i18n="cta_book">Prendre RDV</button>
+              <button class="btn-outline" onclick="showView('treatments')" data-i18n="hero_more">Voir les traitements</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Reviews -->
+      <div class="section">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="rev_eyebrow">Avis Patients</span>
+          <h2 data-i18n="rev_title">Ce que disent nos patients à Kénitra.</h2>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <span class="stars">★★★★★</span>
+            <span class="review-tag" data-i18n="rev1_tag">Blanchiment</span>
+            <p data-i18n="rev1_t">« Très bon accueil et résultat naturel dès la première séance. Dr. Abdessamad prend le temps de tout expliquer. »</p>
+            <span class="reviewer">— Salma B.</span>
+          </div>
+          <div class="review-card">
+            <span class="stars">★★★★★</span>
+            <span class="review-tag" data-i18n="rev2_tag">Implant dentaire</span>
+            <p data-i18n="rev2_t">« J'avais très peur de la douleur, finalement tout s'est passé en douceur. Suivi impeccable après l'intervention. »</p>
+            <span class="reviewer">— Youssef M.</span>
+          </div>
+          <div class="review-card">
+            <span class="stars">★★★★★</span>
+            <span class="review-tag" data-i18n="rev3_tag">Urgence</span>
+            <p data-i18n="rev3_t">« Reçu le jour même pour une rage de dent. Cabinet propre, ponctuel et prix raisonnables. »</p>
+            <span class="reviewer">— Nadia K.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. FAQ -->
+      <div class="section" style="padding-top: 12px;">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="faq_eyebrow">Questions Fréquentes</span>
+          <h2 data-i18n="faq_title">Tout savoir avant votre visite.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq1_q">Les soins sont-ils douloureux ?</summary>
+            <p data-i18n="faq1_a">Non. Nous utilisons une anesthésie locale douce pour garantir un confort total pendant chaque soin.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">Combien coûte une consultation ou un traitement ?</summary>
+            <p data-i18n="faq2_a">Un devis clair et détaillé vous est remis après l'examen initial. Vous pouvez aussi nous demander une estimation sur WhatsApp.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">Acceptez-vous la CNSS / CNOPS / Mutuelles ?</summary>
+            <p data-i18n="faq3_a">Oui, nous remplissons les feuilles de soins et fournissons tous les justificatifs nécessaires pour votre remboursement.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">Puis-je venir en urgence ?</summary>
+            <p data-i18n="faq4_a">Oui, nous réservons des créneaux chaque jour pour les douleurs et urgences dentaires. Écrivez-nous sur WhatsApp avant de vous déplacer.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- Bottom Booking Strip (dual buttons) -->
+      <div class="cta-strip">
+        <div>
+          <h2 data-i18n="strip_t">Prêt à réserver votre consultation ?</h2>
+          <p data-i18n="strip_d">Avenue Mohammed V, Kénitra • Lun – Sam : 09h00 – 19h00 • 07 00 12 89 80</p>
+        </div>
+        <div class="cta-pair">
+          <button class="btn-wa" onclick="showView('clinic')" data-i18n="strip_cta">Prendre RDV</button>
+          <button class="btn-ghost" onclick="showView('treatments')" data-i18n="hero_more">Voir les traitements</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TREATMENTS (Distinct Before/After + Clean Split Showcase) -->
+    <section id="view-treatments" class="view">
+      <div class="section">
+        <div class="ba-card">
+          <div>
+            <span class="eyebrow" data-i18n="ba_eyebrow">Résultats Réels</span>
+            <h2 style="font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:800;margin:8px 0 10px;" data-i18n="ba_title">Voyez la différence avant même de réserver.</h2>
+            <p style="color:var(--muted);font-size:0.95rem;" data-i18n="ba_sub">Faites glisser le curseur pour comparer l'avant et l'après. Remplacez simplement les deux liens d'image par vos vraies photos du cabinet.</p>
+          </div>
+          <!-- Two distinct image slots: swap with before.jpg and after.jpg when ready -->
+          <div class="ba-slider" id="baSlider" dir="ltr">
+            <img id="baAfterImg" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80" alt="Après traitement" />
+            <div class="ba-before-wrap" id="baBeforeWrap">
+              <img id="baBeforeImg" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80" alt="Avant traitement" />
+            </div>
+            <div class="ba-handle" id="baHandle">↔</div>
+            <span class="ba-label left" data-i18n="ba_before">Avant</span>
+            <span class="ba-label right" data-i18n="ba_after">Après</span>
+            <input type="range" min="10" max="90" value="50" class="ba-range" id="baRange" aria-label="Comparer avant et après" />
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="tx_eyebrow">Nos Traitements</span>
+          <h2 data-i18n="tx_title">Sélectionnez un soin pour voir le parcours complet.</h2>
+        </div>
+
+        <div class="filter-bar" id="filterBar"></div>
+
+        <div class="tx-split">
+          <div class="tx-list-col" id="txList"></div>
+          <div class="tx-detail" id="txDetail"></div>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <h2 data-i18n="tx_strip_t">Un doute sur le soin qu'il vous faut ?</h2>
+          <p data-i18n="tx_strip_d">Envoyez-nous un message rapide sur WhatsApp (07 00 12 89 80) pour un premier avis.</p>
+        </div>
+        <button class="btn-wa" onclick="showView('clinic')" data-i18n="strip_cta">Prendre RDV</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CLINIC & BOOKING (Name + Phone only) -->
+    <section id="view-clinic" class="view">
+      <div class="section">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="cl_eyebrow">Le Cabinet & RDV</span>
+          <h2 data-i18n="cl_title">Prenez rendez-vous en 10 secondes.</h2>
+          <p data-i18n="cl_sub">Laissez simplement votre nom et votre numéro — notre assistante vous rappelle ou vous confirme sur WhatsApp.</p>
+        </div>
+
+        <div class="clinic-gallery">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" alt="Salle de soin" />
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="Équipement dentaire" />
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" alt="Consultation" />
+        </div>
+
+        <div class="clinic-grid">
+          <div class="form-card">
+            <h3 data-i18n="form_title">Demander un rendez-vous</h3>
+            <p style="color:var(--muted);font-size:0.92rem;margin-bottom:22px;" data-i18n="form_sub">Réponse rapide par téléphone ou WhatsApp.</p>
+            <form id="rdvForm" onsubmit="submitRdv(event)">
+              <div class="field">
+                <label for="patientName" data-i18n="f_name">Nom complet</label>
+                <input id="patientName" type="text" required data-i18n-placeholder="f_name_ph" placeholder="Ex : Salma Benali" />
+              </div>
+              <div class="field">
+                <label for="patientPhone" data-i18n="f_phone">Numéro de téléphone</label>
+                <input id="patientPhone" type="tel" required dir="ltr" placeholder="06 XX XX XX XX" />
+              </div>
+              <button type="submit" class="btn-wa" style="width:100%;justify-content:center;padding:14px;" data-i18n="f_submit">Confirmer sur WhatsApp</button>
+            </form>
+          </div>
+
+          <div class="info-card">
+            <h3 data-i18n="info_title">Informations pratiques</h3>
+            <div class="info-rows">
+              <div class="info-row">
+                <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <div>
+                  <strong data-i18n="info_addr_l">Adresse</strong>
+                  <div style="color:var(--muted);" data-i18n="info_addr">Avenue Mohammed V, Centre-ville, Kénitra</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                <div>
+                  <strong data-i18n="info_hours_l">Horaires</strong>
+                  <div style="color:var(--muted);" data-i18n="info_hours">Lun – Sam : 09h00 – 19h00</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="info-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <div>
+                  <strong data-i18n="info_phone_l">Téléphone / WhatsApp</strong>
+                  <div><a href="tel:+212700128980" dir="ltr" style="color:var(--accent-dark);font-weight:700;text-decoration:none;">07 00 12 89 80</a></div>
+                </div>
+              </div>
+            </div>
+            <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Avenue%20Mohammed%20V%20Kenitra%20Morocco&t=&z=14&ie=UTF8&iwloc=&output=embed" title="Carte Kénitra"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span data-i18n="footer">© 2026 Cabinet Dr. Abdessamad — Kénitra. Tous droits réservés.</span>
+  </footer>
+
+  <a href="https://wa.me/212700128980" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </a>
+
+  <script>
+    const i18n = {
+      fr: {
+        brand: "Cabinet Dr. Abdessamad",
+        nav_home: "Accueil", nav_treatments: "Traitements", nav_clinic: "Le Cabinet & RDV", cta_book: "Prendre RDV",
+        hero_badge: "Kénitra • Soins & Esthétique Dentaire",
+        hero_title: "Un sourire sain, naturel et sans douleur.",
+        hero_sub: "Implants, orthodontie, blanchiment et soins d'urgence avec équipement moderne. Réponse rapide sur WhatsApp.",
+        hero_wa: "Prendre RDV", hero_more: "Voir les traitements",
+        trust_1: "Avis Google vérifiés", trust_2: "Ans d'expérience", trust_3: "Prise en charge des urgences",
+        srv_eyebrow: "Nos Soins", srv_title: "Des traitements clairs, adaptés à vos besoins.", srv_cta: "Découvrir →",
+        srv1_t: "Implants & Couronnes", srv1_d: "Remplacez vos dents manquantes de façon durable et naturelle.",
+        srv2_t: "Blanchiment & Facettes", srv2_d: "Éclaircissez votre sourire en toute sécurité et sans sensibilité.",
+        srv3_t: "Orthodontie & Aligneurs", srv3_d: "Alignement discret pour adultes et adolescents, suivi régulier.",
+        srv4_t: "Soins & Urgences", srv4_d: "Détartrage, caries, douleurs dentaires et prise en charge rapide.",
+        doc_eyebrow: "Votre Dentiste", doc_title: "Dr. Abdessamad — Une approche douce et transparente.",
+        doc_bio: "Notre priorité est de vous soigner sans stress ni douleur, avec un diagnostic clair et un devis expliqué avant chaque intervention.",
+        doc_p1: "Anesthésie douce et soins sans douleur",
+        doc_p2: "Stérilisation stricte et équipement moderne",
+        doc_p3: "Devis clair avant le début du traitement",
+        rev_eyebrow: "Avis Patients", rev_title: "Ce que disent nos patients à Kénitra.",
+        rev1_tag: "Blanchiment", rev1_t: "« Très bon accueil et résultat naturel dès la première séance. Dr. Abdessamad prend le temps de tout expliquer. »",
+        rev2_tag: "Implant dentaire", rev2_t: "« J'avais très peur de la douleur, finalement tout s'est passé en douceur. Suivi impeccable après l'intervention. »",
+        rev3_tag: "Urgence", rev3_t: "« Reçu le jour même pour une rage de dent. Cabinet propre, ponctuel et prix raisonnables. »",
+        faq_eyebrow: "Questions Fréquentes", faq_title: "Tout savoir avant votre visite.",
+        faq1_q: "Les soins sont-ils douloureux ?", faq1_a: "Non. Nous utilisons une anesthésie locale douce pour garantir un confort total pendant chaque soin.",
+        faq2_q: "Combien coûte une consultation ou un traitement ?", faq2_a: "Un devis clair et détaillé vous est remis après l'examen initial. Vous pouvez aussi nous demander une estimation sur WhatsApp.",
+        faq3_q: "Acceptez-vous la CNSS / CNOPS / Mutuelles ?", faq3_a: "Oui, nous remplissons les feuilles de soins et fournissons tous les justificatifs nécessaires pour votre remboursement.",
+        faq4_q: "Puis-je venir en urgence ?", faq4_a: "Oui, nous réservons des créneaux chaque jour pour les douleurs et urgences dentaires. Écrivez-nous sur WhatsApp avant de vous déplacer.",
+        strip_t: "Prêt à réserver votre consultation ?", strip_d: "Avenue Mohammed V, Kénitra • Lun – Sam : 09h00 – 19h00 • 07 00 12 89 80",
+        strip_cta: "Prendre RDV",
+        ba_eyebrow: "Résultats Réels", ba_title: "Voyez la différence avant même de réserver.",
+        ba_sub: "Faites glisser le curseur pour comparer l'avant et l'après. Remplacez simplement les deux liens d'image par vos vraies photos du cabinet.",
+        ba_before: "Avant", ba_after: "Après",
+        tx_eyebrow: "Nos Traitements", tx_title: "Sélectionnez un soin pour voir le parcours complet.",
+        tx_strip_t: "Un doute sur le soin qu'il vous faut ?", tx_strip_d: "Envoyez-nous un message rapide sur WhatsApp (07 00 12 89 80) pour un premier avis.",
+        tx_book: "Réserver ce soin",
+        tx_trust: "Stérilisation Classe B • Anesthésie douce • Devis transparent",
+        step_lbl: "Étape",
+        f_all: "Tous", f_est: "Esthétique", f_imp: "Remplacement", f_care: "Soins & Urgences",
+        cl_eyebrow: "Le Cabinet & RDV", cl_title: "Prenez rendez-vous en 10 secondes.",
+        cl_sub: "Laissez simplement votre nom et votre numéro — notre assistante vous rappelle ou vous confirme sur WhatsApp.",
+        form_title: "Demander un rendez-vous", form_sub: "Réponse rapide par téléphone ou WhatsApp.",
+        f_name: "Nom complet", f_name_ph: "Ex : Salma Benali", f_phone: "Numéro de téléphone", f_submit: "Confirmer sur WhatsApp",
+        info_title: "Informations pratiques", info_addr_l: "Adresse", info_addr: "Avenue Mohammed V, Centre-ville, Kénitra",
+        info_hours_l: "Horaires", info_hours: "Lun – Sam : 09h00 – 19h00", info_phone_l: "Téléphone / WhatsApp",
+        footer: "© 2026 Cabinet Dr. Abdessamad — Kénitra. Tous droits réservés."
+      },
+      ar: {
+        brand: "عيادة د. عبد الصمد",
+        nav_home: "الرئيسية", nav_treatments: "العلاجات", nav_clinic: "العيادة والموعد", cta_book: "حجز موعد",
+        hero_badge: "القنيطرة • علاج وتجميل الأسنان",
+        hero_title: "ابتسامة صحية، طبيعية وبدون ألم.",
+        hero_sub: "زراعة الأسنان، التقويم، التبييض وعلاج الحالات المستعجلة بأحدث التجهيزات. رد سريع عبر واتساب.",
+        hero_wa: "حجز موعد", hero_more: "عرض العلاجات",
+        trust_1: "تقييمات جوجل موثقة", trust_2: "سنوات من الخبرة", trust_3: "استقبال الحالات المستعجلة",
+        srv_eyebrow: "خدماتنا", srv_title: "علاجات واضحة ومناسبة لاحتياجاتك.", srv_cta: "اكتشف ←",
+        srv1_t: "الزراعة والتيجان", srv1_d: "تعويض الأسنان المفقودة بطريقة دائمة وطبيعية.",
+        srv2_t: "التبييض والفينير", srv2_d: "تفتيح ابتسامتك بأمان تام وبدون حساسية.",
+        srv3_t: "التقويم الشفاف والثابت", srv3_d: "ترتيب الأسنان للكبار والمراهقين مع متابعة منتظمة.",
+        srv4_t: "العلاجات والمستعجلات", srv4_d: "تنظيف الأسنان، علاج التسوس والألم واستقبال سريع.",
+        doc_eyebrow: "طبيبك", doc_title: "د. عبد الصمد — عناية لطيفة وشفافية تامة.",
+        doc_bio: "أولويتنا هي علاجك بدون توتر أو ألم، مع تشخيص واضح وتوضيح التكلفة قبل كل تدخل.",
+        doc_p1: "تخدير لطيف وعلاج بدون ألم",
+        doc_p2: "تعقيم صارم وتجهيزات حديثة",
+        doc_p3: "تقدير واضح للتكلفة قبل بدء العلاج",
+        rev_eyebrow: "آراء المرضى", rev_title: "ماذا يقول مرضانا في القنيطرة.",
+        rev1_tag: "التبييض", rev1_t: "« استقبال رائع ونتيجة طبيعية من الجلسة الأولى. د. عبد الصمد يأخذ وقته لشرح كل شيء. »",
+        rev2_tag: "زراعة الأسنان", rev2_t: "« كنت أخاف كثيراً من الألم، لكن كل شيء مر بسلاسة. متابعة ممتازة بعد العلاج. »",
+        rev3_tag: "حالة مستعجلة", rev3_t: "« استقبلوني في نفس اليوم بسبب ألم حاد. عيادة نظيفة، احترام للمواعيد وأسعار مناسبة. »",
+        faq_eyebrow: "الأسئلة الشائعة", faq_title: "كل ما تحتاج معرفته قبل زيارتك.",
+        faq1_q: "هل العلاجات مؤلمة؟", faq1_a: "لا. نستخدم تخديراً موضعياً لطيفاً لضمان راحتك التامة أثناء كل علاج.",
+        faq2_q: "كم تبلغ تكلفة الفحص أو العلاج؟", faq2_a: "يتم تقديم تقدير واضح ومفصل بعد الفحص الأولي. يمكنك أيضاً طلب فكرة عن التكلفة عبر واتساب.",
+        faq3_q: "هل تقبلون CNSS / CNOPS / التعاضديات؟", faq3_a: "نعم، نقوم بملء أوراق العلاج وتوفير جميع الوثائق اللازمة لاسترجاع المصاريف.",
+        faq4_q: "هل يمكنني الحضور في حالة مستعجلة؟", faq4_a: "نعم، نخصص أوقاتاً يومياً للحالات المستعجلة وآلام الأسنان. راسلنا عبر واتساب قبل الحضور.",
+        strip_t: "هل أنت مستعد لحجز موعدك؟", strip_d: "شارع محمد الخامس، القنيطرة • الإثنين – السبت: 09:00 – 19:00 • 07 00 12 89 80",
+        strip_cta: "حجز موعد",
+        ba_eyebrow: "نتائج حقيقية", ba_title: "شاهد الفرق قبل حتى أن تحجز موعدك.",
+        ba_sub: "اسحب المؤشر لمقارنة قبل وبعد. يمكنك استبدال الصورتين بصورك الحقيقية من العيادة في أي وقت.",
+        ba_before: "قبل", ba_after: "بعد",
+        tx_eyebrow: "علاجاتنا", tx_title: "اختر علاجاً للاطلاع على خطواته الكاملة.",
+        tx_strip_t: "لست متأكداً من العلاج المناسب لك؟", tx_strip_d: "أرسل لنا رسالة سريعة عبر واتساب (07 00 12 89 80) للحصول على توجيه أولي.",
+        tx_book: "احجز هذا العلاج",
+        tx_trust: "تعقيم فئة B • تخدير لطيف • شفافية في الأسعار",
+        step_lbl: "المرحلة",
+        f_all: "الكل", f_est: "التجميل", f_imp: "التعويض", f_care: "العلاج والمستعجلات",
+        cl_eyebrow: "العيادة والموعد", cl_title: "احجز موعدك في 10 ثوانٍ.",
+        cl_sub: "اترك اسمك ورقم هاتفك فقط — سنتصل بك أو نؤكد الموعد عبر واتساب.",
+        form_title: "طلب موعد", form_sub: "رد سريع عبر الهاتف أو واتساب.",
+        f_name: "الاسم الكامل", f_name_ph: "مثال: سلمى بنعلي", f_phone: "رقم الهاتف", f_submit: "تأكيد عبر واتساب",
+        info_title: "معلومات العيادة", info_addr_l: "العنوان", info_addr: "شارع محمد الخامس، وسط المدينة، القنيطرة",
+        info_hours_l: "أوقات العمل", info_hours: "الإثنين – السبت: 09:00 – 19:00", info_phone_l: "الهاتف / واتساب",
+        footer: "© 2026 عيادة د. عبد الصمد — القنيطرة. جميع الحقوق محفوظة."
+      }
+    };
+
+    /* Replace img URLs with your GitHub-hosted clinic photos when ready (e.g. "implants.jpg") */
+    const treatments = [
+      {
+        cat: "imp",
+        img: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1000&q=80",
+        fr: { title: "Implants Dentaires", sub: "Remplacement fixe et durable", price: "À partir de 4 500 DH", duration: "2–3 séances • Suivi inclus", steps: ["Bilan & diagnostic 3D", "Pose sous anesthésie douce", "Couronne zircone naturelle"], note: "« On planifie tout à l'avance pour une pose précise, rapide et sans douleur. » — Dr. Abdessamad" },
+        ar: { title: "زراعة الأسنان", sub: "تعويض ثابت ودائم", price: "ابتداءً من 4500 درهم", duration: "2–3 جلسات • مع متابعة", steps: ["فحص وتخطيط دقيق", "تثبيت بتخدير لطيف", "تاج زيركون طبيعي"], note: "« نخطط لكل خطوة مسبقاً لضمان زراعة دقيقة، سريعة وبدون ألم. » — د. عبد الصمد" }
+      },
+      {
+        cat: "est",
+        img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80",
+        fr: { title: "Blanchiment Dentaire", sub: "Éclat naturel sans sensibilité", price: "À partir de 1 200 DH", duration: "1 séance • 45–60 min", steps: ["Détartrage & polissage", "Gel blanchissant doux", "Conseils d'entretien"], note: "« Le but est un blanc lumineux mais naturel, jamais artificiel. » — Dr. Abdessamad" },
+        ar: { title: "تبييض الأسنان", sub: "إشراقة طبيعية بدون حساسية", price: "ابتداءً من 1200 درهم", duration: "جلسة واحدة • 45–60 دقيقة", steps: ["تنظيف وتلميع الأسنان", "تطبيق جل مبيض لطيف", "نصائح للحفاظ على اللون"], note: "« الهدف هو بياض مشرق وطبيعي، بعيداً عن المظهر المصطنع. » — د. عبد الصمد" }
+      },
+      {
+        cat: "est",
+        img: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1000&q=80",
+        fr: { title: "Facettes & Esthétique", sub: "Sourire harmonieux sur mesure", price: "À partir de 2 200 DH / dent", duration: "2–3 séances", steps: ["Étude de votre sourire", "Essai avant pose finale", "Céramique ultra-fine"], note: "« Vous validez la forme et la teinte avant la fixation définitive. » — Dr. Abdessamad" },
+        ar: { title: "الفينير والتجميل", sub: "ابتسامة متناسقة حسب المقاس", price: "ابتداءً من 2200 درهم / سن", duration: "2–3 جلسات", steps: ["دراسة شكل ابتسامتك", "تجربة قبل التثبيت", "سيراميك رقيق ومتين"], note: "« تتحقق من الشكل واللون وتوافق عليهما قبل التثبيت النهائي. » — د. عبد الصمد" }
+      },
+      {
+        cat: "est",
+        img: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1000&q=80",
+        fr: { title: "Orthodontie & Aligneurs", sub: "Bagues ou gouttières transparentes", price: "Devis sur mesure", duration: "Suivi mensuel", steps: ["Empreintes & plan 3D", "Pose ou remise des aligneurs", "Suivi régulier"], note: "« Des solutions discrètes existent pour les adultes comme pour les ados. » — Dr. Abdessamad" },
+        ar: { title: "تقويم الأسنان والشفاف", sub: "تقويم معدني أو قوالب شفافة", price: "تقدير حسب الحالة", duration: "متابعة شهرية", steps: ["أخذ المقاسات والتخطيط", "تركيب التقويم أو القوالب", "مراقبة منتظمة"], note: "« تتوفر حلول غير مرئية تناسب الكبار والمراهقين على حد سواء. » — د. عبد الصمد" }
+      },
+      {
+        cat: "care",
+        img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=80",
+        fr: { title: "Détartrage & Soins", sub: "Prévention et traitement des caries", price: "À partir de 300 DH", duration: "1 séance • 30 min", steps: ["Bilan complet", "Ultrasons doux", "Soin composite invisible"], note: "« Une visite tous les 6 mois évite 90% des urgences dentaires. » — Dr. Abdessamad" },
+        ar: { title: "تنظيف الأسنان وعلاج التسوس", sub: "وقاية وعلاج بدون ألم", price: "ابتداءً من 300 درهم", duration: "جلسة واحدة • 30 دقيقة", steps: ["فحص شامل للفم", "تنظيف لطيف بالأمواج", "حشوة تجميلية بلون السن"], note: "« زيارة واحدة كل 6 أشهر تجنبك أغلب آلام الأسنان المفاجئة. » — د. عبد الصمد" }
+      },
+      {
+        cat: "care",
+        img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80",
+        fr: { title: "Urgences Dentaires", sub: "Soulagement rapide le jour même", price: "Selon l'intervention", duration: "Créneaux réservés / jour", steps: ["Contact WhatsApp rapide", "Diagnostic prioritaire", "Soulagement immédiat"], note: "« En cas de douleur aiguë, écrivez-nous avant de vous déplacer. » — Dr. Abdessamad" },
+        ar: { title: "مستعجلات الأسنان", sub: "تخفيف سريع للألم في نفس اليوم", price: "حسب التدخل", duration: "أوقات مخصصة يومياً", steps: ["تواصل سريع عبر واتساب", "تشخيص ذو أولوية", "تخفيف فوري للألم"], note: "« في حالة ألم حاد، راسلنا عبر واتساب قبل الحضور للعيادة. » — د. عبد الصمد" }
+      }
+    ];
+
+    let lang = "fr";
+    let activeCat = "all";
+    let activeIdx = 0;
+
+    function syncBeforeImgWidth() {
+      const slider = document.getElementById("baSlider");
+      const beforeImg = document.getElementById("baBeforeImg");
+      if (slider && beforeImg) beforeImg.style.width = slider.offsetWidth + "px";
+    }
+
+    document.getElementById("baRange").addEventListener("input", e => {
+      const v = e.target.value + "%";
+      document.getElementById("baBeforeWrap").style.width = v;
+      document.getElementById("baHandle").style.left = v;
+    });
+    window.addEventListener("resize", syncBeforeImgWidth);
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    }
+
+    function renderFilters() {
+      const cats = [
+        { id: "all", label: i18n[lang].f_all },
+        { id: "est", label: i18n[lang].f_est },
+        { id: "imp", label: i18n[lang].f_imp },
+        { id: "care", label: i18n[lang].f_care }
+      ];
+      document.getElementById("filterBar").innerHTML = cats.map(c =>
+        `<button class="filter-btn ${activeCat === c.id ? "active" : ""}" onclick="setCat('${c.id}')">${c.label}</button>`
+      ).join("");
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      const firstMatch = treatments.findIndex(t => cat === "all" || t.cat === cat);
+      activeIdx = firstMatch >= 0 ? firstMatch : 0;
+      renderTreatments();
+    }
+
+    function selectTx(idx) {
+      activeIdx = idx;
+      renderTreatments();
+    }
+
+    function goToTx(idx) {
+      activeCat = "all";
+      activeIdx = idx;
+      renderTreatments();
+      showView("treatments");
+    }
+
+    function renderTreatments() {
+      renderFilters();
+      const listEl = document.getElementById("txList");
+      const detailEl = document.getElementById("txDetail");
+      listEl.innerHTML = treatments.map((tx, idx) => {
+        if (activeCat !== "all" && tx.cat !== activeCat) return "";
+        const t = tx[lang];
+        return `
+          <button class="tx-item-btn ${idx === activeIdx ? "active" : ""}" onclick="selectTx(${idx})">
+            <div>
+              <strong>${t.title}</strong>
+              <span>${t.sub}</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--accent-dark);"><polyline points="${lang === 'ar' ? '15 18 9 12 15 6' : '9 18 15 12 9 6'}"/></svg>
+          </button>
+        `;
+      }).join("");
+
+      const tx = treatments[activeIdx];
+      const t = tx[lang];
+      const waMsg = encodeURIComponent(lang === "fr"
+        ? `Bonjour Dr. Abdessamad, je souhaite prendre RDV pour : ${t.title}`
+        : `مرحباً د. عبد الصمد، أريد حجز موعد بخصوص: ${t.title}`);
+
+      detailEl.innerHTML = `
+        <img class="tx-detail-img" src="${tx.img}" alt="${t.title}" />
+        <div class="tx-detail-body">
+          <div class="tx-detail-top">
+            <h3>${t.title}</h3>
+            <span class="tx-price-pill">${t.price}</span>
+          </div>
+          <div class="tx-trust-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>${i18n[lang].tx_trust}</span>
+          </div>
+          <div class="tx-steps">
+            ${t.steps.map((s, i) => `
+              <div class="tx-step">
+                <small>${i18n[lang].step_lbl} ${i + 1}</small>
+                <span>${s}</span>
+              </div>
+            `).join("")}
+          </div>
+          <p class="tx-note">${t.note}</p>
+          <div class="tx-foot">
+            <span class="tx-duration">${t.duration}</span>
+            <a href="https://wa.me/212700128980?text=${waMsg}" target="_blank" rel="noopener" class="btn-wa">${i18n[lang].tx_book}</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitRdv(e) {
+      e.preventDefault();
+      const name = document.getElementById("patientName").value.trim();
+      const phone = document.getElementById("patientPhone").value.trim();
+      const msg = lang === "fr"
+        ? `Bonjour Dr. Abdessamad, je souhaite prendre rendez-vous.\nNom : ${name}\nTél : ${phone}`
+        : `مرحباً د. عبد الصمد، أريد حجز موعد.\nالاسم: ${name}\nالهاتف: ${phone}`;
+      window.open(`https://wa.me/212700128980?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function toggleLang() {
+      lang = lang === "fr" ? "ar" : "fr";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = lang === "fr" ? "AR" : "FR";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = i18n[lang][el.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = i18n[lang][el.dataset.i18nPlaceholder];
+      });
+      renderTreatments();
+    }
+
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === id);
+      });
+      if (id === "treatments") setTimeout(syncBeforeImgWidth, 50);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderTreatments();
+  </script>
+</body>
+</html>
